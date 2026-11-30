@@ -1,0 +1,5 @@
+outs:
+- md5: 08b4edaf0a0911f5884a070bf9dbf24b
+  size: 6457642
+  hash: md5
+  path: yolo_kitti.pt

@@ -1,0 +1,6 @@
+outs:
+- md5: 9967964d17e2d36b80a113b6d1601fec.dir
+  size: 1067733
+  nfiles: 40
+  hash: md5
+  path: val_sample

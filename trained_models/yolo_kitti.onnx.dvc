@@ -1,0 +1,5 @@
+outs:
+- md5: e951f351d626a9dfac060587b716252b
+  size: 12656122
+  hash: md5
+  path: yolo_kitti.onnx

@@ -1,0 +1,5 @@
+outs:
+- md5: 5363212b8c8d0adbbf7b09865a1ec30c
+  size: 468814
+  hash: md5
+  path: kitti_boxes.parquet
