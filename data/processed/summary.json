@@ -1,0 +1,30 @@
+{
+  "source": "KITTI 2D object detection (Ultralytics YOLO conversion), CC BY-NC-SA 3.0",
+  "images": {
+    "train": 5985,
+    "val": 1496
+  },
+  "boxes": {
+    "train": 32442,
+    "val": 8128
+  },
+  "class_counts_train": {
+    "car": 23026,
+    "pedestrian": 3566,
+    "van": 2359,
+    "cyclist": 1275,
+    "truck": 871,
+    "misc": 765,
+    "tram": 394,
+    "person_sitting": 186
+  },
+  "imbalance_ratio_train_max_over_min": 123.8,
+  "boxes_per_image_mean": 5.42,
+  "fraction_boxes_height_lt_25px": 0.112,
+  "image_sizes": {
+    "1224x370": 770,
+    "1238x374": 358,
+    "1241x376": 296,
+    "1242x375": 6057
+  }
+}

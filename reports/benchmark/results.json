@@ -1,0 +1,28 @@
+[
+  {
+    "weights": "trained_models/yolo_kitti.pt",
+    "half": false,
+    "frames": 200,
+    "mean_ms": 15.12,
+    "p50_ms": 14.5,
+    "p95_ms": 18.94,
+    "fps": 66.1,
+    "preprocess_ms": 0.49,
+    "inference_ms": 14.04,
+    "postprocess_ms": 0.38,
+    "speedup": 1.0
+  },
+  {
+    "weights": "trained_models/yolo_kitti.onnx",
+    "half": false,
+    "frames": 200,
+    "mean_ms": 31.47,
+    "p50_ms": 31.56,
+    "p95_ms": 32.04,
+    "fps": 31.8,
+    "preprocess_ms": 0.86,
+    "inference_ms": 29.86,
+    "postprocess_ms": 0.52,
+    "speedup": 0.48
+  }
+]

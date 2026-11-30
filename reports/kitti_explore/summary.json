@@ -1,0 +1,64 @@
+{
+  "images": {
+    "train": 5985,
+    "val": 1496
+  },
+  "boxes": {
+    "train": 32442,
+    "val": 8128
+  },
+  "class_counts_train": {
+    "car": 23026,
+    "pedestrian": 3566,
+    "van": 2359,
+    "cyclist": 1275,
+    "truck": 871,
+    "misc": 765,
+    "tram": 394,
+    "person_sitting": 186
+  },
+  "class_counts_val": {
+    "car": 5716,
+    "pedestrian": 921,
+    "van": 555,
+    "cyclist": 352,
+    "truck": 223,
+    "misc": 208,
+    "tram": 117,
+    "person_sitting": 36
+  },
+  "imbalance_ratio_max_min_train": 123.8,
+  "small_box_fraction_h_lt_25px": {
+    "car": 0.143,
+    "cyclist": 0.06,
+    "misc": 0.078,
+    "pedestrian": 0.018,
+    "person_sitting": 0.0,
+    "tram": 0.02,
+    "truck": 0.0,
+    "van": 0.067
+  },
+  "image_sizes": [
+    [
+      1224,
+      370,
+      770
+    ],
+    [
+      1238,
+      374,
+      358
+    ],
+    [
+      1241,
+      376,
+      296
+    ],
+    [
+      1242,
+      375,
+      6057
+    ]
+  ],
+  "boxes_per_image_mean": 5.42
+}

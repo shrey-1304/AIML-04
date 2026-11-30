@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+# raw data (re-download with `make data`); processed data IS committed
+/data/kitti/
+/data/udacity/
+/data/*.zip
+/datasets/
+# raw Ultralytics run dir (curated copy lives in reports/yolo_run/, weights in trained_models/)
+/avp-perception/
+/runs/
+/logs/
+yolov8n.pt
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+*.engine
+# W&B local training runs
+/wandb/
+
+# Python and test caches
+__pycache__/
+.pytest_cache/
+*.pyc

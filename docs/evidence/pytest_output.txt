@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/av-perception-stack
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 9 items
+
+tests/test_bdd_and_pipeline.py::test_bdd_parsing_and_yolo_conversion PASSED [ 11%]
+tests/test_bdd_and_pipeline.py::test_tolerant_metric PASSED              [ 22%]
+tests/test_bdd_and_pipeline.py::test_pipeline_end_to_end_brakes_for_approaching_car PASSED [ 33%]
+tests/test_distance_control.py::test_pinhole_cues_recover_distance PASSED [ 44%]
+tests/test_distance_control.py::test_midas_scale_is_fitted_from_geometry PASSED [ 55%]
+tests/test_distance_control.py::test_ego_path_with_and_without_lanes PASSED [ 66%]
+tests/test_distance_control.py::test_ttc_and_brake_policy PASSED         [ 77%]
+tests/test_lanes_classical.py::test_detects_both_ego_lines_with_correct_slopes PASSED [ 88%]
+tests/test_lanes_classical.py::test_temporal_memory_survives_dropped_frames PASSED [100%]
+
+============================== 9 passed in 0.29s ===============================

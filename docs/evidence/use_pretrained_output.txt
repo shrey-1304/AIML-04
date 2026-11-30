@@ -1,0 +1,2 @@
+KITTI val (1496 images): mAP50 0.4047 (saved 0.4047), mAP50-95 0.2171 (saved 0.2171)
+MATCH

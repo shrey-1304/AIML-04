@@ -1,0 +1,35 @@
+{
+  "weights": "trained_models/yolo_kitti.pt",
+  "val_images": 1496,
+  "imgsz": 416,
+  "mAP50": 0.4047,
+  "mAP50-95": 0.2171,
+  "precision": 0.4804,
+  "recall": 0.3971,
+  "per_class_mAP50": {
+    "car": 0.7921,
+    "van": 0.3565,
+    "truck": 0.6001,
+    "pedestrian": 0.4475,
+    "person_sitting": 0.3057,
+    "cyclist": 0.1912,
+    "tram": 0.3879,
+    "misc": 0.1565
+  },
+  "per_class_mAP50-95": {
+    "car": 0.4896,
+    "van": 0.2295,
+    "truck": 0.3763,
+    "pedestrian": 0.1881,
+    "person_sitting": 0.1159,
+    "cyclist": 0.0809,
+    "tram": 0.1722,
+    "misc": 0.084
+  },
+  "speed_ms_per_image": {
+    "preprocess": 0.24,
+    "inference": 12.97,
+    "loss": 0.0,
+    "postprocess": 0.3
+  }
+}

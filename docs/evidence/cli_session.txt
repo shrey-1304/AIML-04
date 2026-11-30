@@ -1,0 +1,16 @@
+$ make use-pretrained
+KITTI val (1496 images): mAP50 0.4047 (saved 0.4047), mAP50-95 0.2171 (saved 0.2171)
+MATCH
+
+$ make benchmark   # 200 KITTI val frames, 416 px, CPU
+| weights | half | mean_ms | p50_ms | p95_ms | inference_ms | fps | speedup | mAP50-95 |
+|---|---|---|---|---|---|---|---|---|
+| trained_models/yolo_kitti.pt | False | 15.12 | 14.5 | 18.94 | 14.04 | 66.1 | 1.0 |  |
+| trained_models/yolo_kitti.onnx | False | 31.47 | 31.56 | 32.04 | 29.86 | 31.8 | 0.48 |  |
+
+$ cat reports/benchmark/onnx_val.json
+{
+  "weights": "trained_models/yolo_kitti.onnx",
+  "mAP50": 0.4075,
+  "mAP50-95": 0.2214
+}

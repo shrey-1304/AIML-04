@@ -1,0 +1,29 @@
+# CARLA / ROS2 config (camera intrinsics come from /carla/ego/camera/camera_info)
+detector:
+  weights: trained_models/yolo_kitti.pt
+  imgsz: 416
+  conf: 0.3
+  iou: 0.5
+  tracker: bytetrack.yaml
+  device: 0
+  half: false
+lanes:
+  method: classical
+  seg_weights: models/lane_unet.pt
+  device: cuda
+  classical:
+    roi_top: 0.6
+    min_abs_slope: 0.4
+depth:
+  enabled: false
+  model: MiDaS_small
+  every_n_frames: 2
+  device: cuda
+camera:
+  fx: null
+  fov_deg: 90
+  height_m: 1.6
+control:
+  min_distance_m: 8.0
+  ttc_s: 2.0
+  corridor_frac: 0.4

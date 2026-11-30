@@ -1,0 +1,5 @@
+{
+  "weights": "trained_models/yolo_kitti.onnx",
+  "mAP50": 0.4075,
+  "mAP50-95": 0.2214
+}

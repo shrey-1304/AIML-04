@@ -1,0 +1,21 @@
+# Install torch for your CUDA first: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+ultralytics>=8.3          # YOLOv8/YOLO11, ByteTrack/BoT-SORT, ONNX/TensorRT export
+lap>=0.5                  # linear assignment for ByteTrack
+opencv-python>=4.9
+numpy>=1.24,<2.0          # ROS2 Humble's cv/numpy stack is built against numpy 1.x
+pandas>=2.0
+pyarrow>=14
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.66
+pillow>=10.0
+segmentation-models-pytorch>=0.3.3
+timm>=0.9                 # MiDaS hub models
+onnx>=1.15
+onnxsim>=0.4
+onnxruntime>=1.17     # CPU-only machine: onnxruntime
+wandb>=0.17
+pytest>=8.0
+# CARLA client — must match the server version, e.g.:
+# carla==0.9.15
+# TensorRT: pip install tensorrt  (or use the NVIDIA container / JetPack)

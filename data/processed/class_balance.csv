@@ -1,0 +1,9 @@
+class,train,val
+car,23026,5716
+pedestrian,3566,921
+van,2359,555
+cyclist,1275,352
+truck,871,223
+misc,765,208
+tram,394,117
+person_sitting,186,36

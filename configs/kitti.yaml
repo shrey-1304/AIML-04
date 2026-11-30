@@ -1,0 +1,14 @@
+# KITTI 2D object detection in YOLO format (Ultralytics conversion of the official KITTI training set,
+# https://github.com/ultralytics/assets/releases/download/v0.0.0/kitti.zip). `make data` downloads it.
+path: data/kitti
+train: images/train   # 5985 images
+val: images/val       # 1496 images
+names:
+  0: car
+  1: van
+  2: truck
+  3: pedestrian
+  4: person_sitting
+  5: cyclist
+  6: tram
+  7: misc

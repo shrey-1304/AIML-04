@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>avp architecture</title>
+<style>body{margin:0;background:#fff} svg text{font-family:"DejaVu Sans",Arial,sans-serif}</style></head><body>
+<svg width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t{font-size:19px;font-weight:700;fill:#111827} .s{font-size:13.5px;fill:#374151}
+      .h{font-size:16px;font-weight:700;fill:#6b7280;letter-spacing:.5px}
+      .l{stroke:#475569;stroke-width:2.2;fill:none;marker-end:url(#a)}
+      .d{stroke:#9ca3af;stroke-width:2;fill:none;stroke-dasharray:7 6;marker-end:url(#a)}
+      .lab{font-size:13px;fill:#4b5563}
+    </style>
+  </defs>
+  <text x="40" y="48" style="font-size:28px;font-weight:700;fill:#111827">avp — camera-only perception stack (simulation / research use)</text>
+
+  <rect x="30" y="80" width="1540" height="255" rx="16" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="50" y="110" class="h">OFFLINE — DATA, TRAINING, OPTIMISATION</text>
+  <rect x="50" y="130" width="280" height="170" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="67" y="162" class="t">KITTI 2D detection</text>
+  <text x="67" y="188" class="s">5,985 train / 1,496 val images</text>
+  <text x="67" y="208" class="s">8 classes, 40,570 boxes</text>
+  <text x="67" y="228" class="s">explore_yolo: class balance</text>
+  <text x="67" y="248" class="s">process_kitti → data/processed</text>
+  <rect x="370" y="130" width="300" height="170" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="387" y="162" class="t">train_yolo</text>
+  <text x="387" y="188" class="s">YOLOv8n (COCO) fine-tune</text>
+  <text x="387" y="208" class="s">deterministic, seed 0</text>
+  <text x="387" y="228" class="s">W&amp;B logging (offline run)</text>
+  <text x="387" y="248" class="s">per-epoch log → trained_models/</text>
+  <rect x="710" y="130" width="280" height="170" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="727" y="162" class="t">export + benchmark</text>
+  <text x="727" y="188" class="s">PyTorch .pt → ONNX (opset 17)</text>
+  <text x="727" y="208" class="s">TensorRT .engine (GPU only)</text>
+  <text x="727" y="228" class="s">latency p50 / p95, FPS, mAP</text>
+  <rect x="1030" y="130" width="250" height="170" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1047" y="162" class="t">calibrate_camera</text>
+  <text x="1047" y="188" class="s">OpenCV chessboard</text>
+  <text x="1047" y="208" class="s">→ fx, fy, cx, cy</text>
+  <text x="1047" y="228" class="s">→ configs/camera_udacity.json</text>
+  <text x="1047" y="248" class="s">(dashcam demo camera)</text>
+  <rect x="1320" y="130" width="230" height="170" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1337" y="162" class="t">trained_models/</text>
+  <text x="1337" y="188" class="s">yolo_kitti.pt / .onnx</text>
+  <text x="1337" y="208" class="s">training + val logs</text>
+  <text x="1337" y="228" class="s">benchmark results</text>
+  <path class="l" d="M330 215 H365"/><path class="l" d="M670 215 H705"/>
+  <path class="l" d="M850 300 V316 H1435 V305"/>
+  
+
+  <rect x="30" y="360" width="1540" height="510" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="50" y="390" class="h">ONLINE — avp.Pipeline PER FRAME (video file, or CARLA camera via ROS2)</text>
+  <rect x="50" y="420" width="250" height="130" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="67" y="452" class="t">Camera frame</text>
+  <text x="67" y="478" class="s">dashcam video (run_video)</text>
+  <text x="67" y="498" class="s">or /carla/ego/camera/image_raw</text>
+  <text x="67" y="518" class="s">+ intrinsics (CameraInfo)</text>
+  <rect x="345" y="410" width="300" height="150" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="362" y="442" class="t">Detect + track</text>
+  <text x="362" y="468" class="s">YOLO (.pt / .onnx / .engine)</text>
+  <text x="362" y="488" class="s">ByteTrack → stable track IDs</text>
+  <text x="362" y="508" class="s">car, van, truck, pedestrian,</text>
+  <text x="362" y="528" class="s">cyclist, tram, person_sitting</text>
+  <rect x="345" y="585" width="300" height="120" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="362" y="617" class="t">Lane detection</text>
+  <text x="362" y="643" class="s">classical: colour + Canny + ROI</text>
+  <text x="362" y="663" class="s">+ Hough + temporal smoothing</text>
+  <text x="362" y="683" class="s">(U-Net path: lanes_seg.py)</text>
+  <rect x="690" y="410" width="330" height="150" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="707" y="442" class="t">Distance per track</text>
+  <text x="707" y="468" class="s">size prior: Z = f·H_class / h_box</text>
+  <text x="707" y="488" class="s">ground plane: Z = f·h_cam / (y_b − c_y)</text>
+  <text x="707" y="508" class="s">(MiDaS cue: depth.py, optional)</text>
+  <text x="707" y="528" class="s">fused with a median</text>
+  <rect x="690" y="585" width="330" height="120" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="707" y="617" class="t">Ego path + TTC</text>
+  <text x="707" y="643" class="s">box foot between lane lines</text>
+  <text x="707" y="663" class="s">(else central corridor)</text>
+  <text x="707" y="683" class="s">TTC = Z / closing speed (EMA)</text>
+  <rect x="1065" y="490" width="260" height="140" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="1082" y="522" class="t">Brake policy</text>
+  <text x="1082" y="548" class="s">Z &lt; 8 m → brake 100%</text>
+  <text x="1082" y="568" class="s">TTC &lt; 2 s → graded brake</text>
+  <text x="1082" y="588" class="s">2-frame debounce (control node)</text>
+  <rect x="1365" y="410" width="185" height="130" rx="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="1382" y="442" class="t">Outputs</text>
+  <text x="1382" y="468" class="s">annotated video</text>
+  <text x="1382" y="488" class="s">/avp/detections JSON</text>
+  <text x="1382" y="508" class="s">per-frame stats</text>
+  <rect x="1365" y="580" width="185" height="130" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1382" y="612" class="t">CARLA ego</text>
+  <text x="1382" y="638" class="s">/avp/brake →</text>
+  <text x="1382" y="658" class="s">VehicleControl,</text>
+  <text x="1382" y="678" class="s">autopilot resumes</text>
+  <path class="l" d="M300 485 H340"/><path class="l" d="M300 500 C320 500 320 645 340 645"/>
+  <path class="l" d="M645 485 H685"/><path class="l" d="M645 645 H685"/>
+  <path class="l" d="M855 560 V580"/>
+  <path class="l" d="M1020 645 C1040 645 1040 590 1060 590"/><path class="l" d="M1020 485 C1040 485 1040 530 1060 530"/>
+  <path class="l" d="M1325 540 C1345 540 1345 475 1360 475"/><path class="l" d="M1325 580 C1345 580 1345 645 1360 645"/>
+  <text x="50" y="770" class="s" style="font-size:15px">ROS2 nodes (ros2_ws/src/avp_ros): carla_camera → perception → control → carla_camera.  Topics: /carla/ego/camera/image_raw, /camera_info, /avp/detections, /avp/annotated, /avp/brake.</text>
+  <text x="50" y="800" class="s" style="font-size:15px">Same avp.Pipeline class runs on video files, inside the ROS2 perception node, and in the unit tests (with a fake detector).</text>
+</svg></body></html>

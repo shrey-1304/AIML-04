@@ -1,0 +1,24 @@
+{
+  "frames": 1260,
+  "wall_fps": 24.77,
+  "mean_ms": {
+    "detect_track": 25.32,
+    "lanes": 6.76,
+    "depth": 0.0,
+    "distance_control": 0.1,
+    "total": 32.18
+  },
+  "p95_ms": {
+    "detect_track": 28.65,
+    "lanes": 7.83,
+    "depth": 0.0,
+    "distance_control": 0.15,
+    "total": 36.54
+  },
+  "unique_track_ids": 20,
+  "mean_track_length_frames": 86.9,
+  "frames_with_brake": 0,
+  "frames_with_both_lane_lines": 1260,
+  "distance_cue_pairs": 1738,
+  "size_vs_ground_median_rel_diff": 0.393
+}

@@ -1,0 +1,34 @@
+# Demo config for the Udacity dashcam clip.
+# Intrinsics from `make calibrate` (configs/camera_udacity.json, real chessboard calibration).
+# height_m is an ASSUMED mounting height (not published for this camera) -> ground-plane distances are approximate.
+# MiDaS is disabled: its weights/code could not be loaded in the build environment (see docs/LIMITATIONS.md).
+detector:
+  weights: trained_models/yolo_kitti.pt
+  imgsz: 416
+  conf: 0.3
+  iou: 0.5
+  tracker: bytetrack.yaml
+  device: cpu
+  half: false
+lanes:
+  method: classical
+  seg_weights: models/lane_unet.pt
+  device: cpu
+  classical:
+    roi_top: 0.6
+    min_abs_slope: 0.4
+depth:
+  enabled: false
+  model: MiDaS_small
+  every_n_frames: 2
+  device: cpu
+camera:
+  fx: 1156.5
+  fy: 1151.3
+  cx: 671.3
+  cy: 389.2
+  height_m: 1.2
+control:
+  min_distance_m: 8.0
+  ttc_s: 2.0
+  corridor_frac: 0.4
